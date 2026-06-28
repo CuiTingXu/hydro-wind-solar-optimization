@@ -1,0 +1,332 @@
+{
+  "sop_config": {
+    "data_files": {
+      "inflow_file": "data/inflow.txt",
+      "lgZV_file": "data/lgZV.txt",
+      "lgZQ_file": "data/lgZQ.txt"
+    },
+    "water_level_params": {
+      "Z_dead": 2950,
+      "Z_normal": 2990,
+      "Z_control": 2990,
+      "Zstr": 2975
+    },
+    "storage_params": {
+      "Zdead_storage": 2950,
+      "Znormal_storage": 2990,
+      "accuracy_storage": 0.1
+    },
+    "power_station_params": {
+      "K1": 8.5,
+      "qmin": 113.4,
+      "qmax": 6000,
+      "Nfirm1": 412.8,
+      "Nmax1": 200
+    },
+    "power2water_params": {
+      "V_lower": 26.38,
+      "V_upper": 44.74
+    }
+  },
+  "simulation_config": {
+    "power_sources": {
+      "hydro": {
+        "enabled": true,
+        "installed_capacity": 4200,
+        "monthly_generation": null
+      },
+      "wind": {
+        "enabled": true,
+        "installed_capacity": 2000,
+        "data_file": null,
+        "coefficient_file": "输入数据/输入数据/风电小时尺度出力.xlsx",
+        "use_sample_data": false
+      },
+      "solar": {
+        "enabled": true,
+        "installed_capacity": 1500,
+        "data_file": null,
+        "coefficient_file": "输入数据/输入数据/光伏小时尺度出力.xlsx",
+        "use_sample_data": false
+      },
+      "thermal": {
+        "enabled": false,
+        "installed_capacity": 1000,
+        "min_output_ratio": 0.3,
+        "ramp_up_rate": 0.1,
+        "ramp_down_rate": 0.1,
+        "efficiency": 0.4,
+        "regulation_factor": 0.4
+      },
+      "battery": {
+        "enabled": true,
+        "installed_capacity": 500,
+        "energy_capacity": 2000,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9,
+        "min_soc": 0.1,
+        "max_soc": 0.9,
+        "initial_soc": 0.0
+      },
+      "pumped_storage": {
+        "enabled": false,
+        "installed_capacity": 800,
+        "energy_capacity": 8000,
+        "charge_efficiency": 0.75,
+        "discharge_efficiency": 0.85,
+        "min_soc": 0.1,
+        "max_soc": 0.9,
+        "initial_soc": 0.5
+      },
+      "gas": {
+        "enabled": false,
+        "installed_capacity": 600,
+        "min_output_ratio": 0.2,
+        "ramp_up_rate": 0.2,
+        "ramp_down_rate": 0.2,
+        "efficiency": 0.5,
+        "fuel_cost": 0.5,
+        "coefficient_file": null
+      },
+      "csp": {
+        "enabled": false,
+        "installed_capacity": 400,
+        "thermal_storage_capacity": 1600,
+        "storage_efficiency": 0.95,
+        "min_output_ratio": 0.1,
+        "data_file": null,
+        "coefficient_file": null,
+        "use_sample_data": true
+      }
+    },
+    "wind_solar_data": {
+      "file_path": null,
+      "use_sample_data": true
+    },
+    "typical_day_curve": {
+      "file_path": null,
+      "curve_type": "three_segment",
+      "season": "flood"
+    },
+    "transmission_curve": {
+      "use_load_data": true,
+      "max_load": 7600,
+      "summer_load_factors": "0.925,0.87,0.84,0.82,0.78,0.75,0.74,0.73,0.76,0.83,0.89,0.94,0.95,0.98,0.984,0.98,0.97,0.96,0.92,0.91,0.98,1.0,0.99,0.95",
+      "winter_load_factors": "0.67,0.62,0.6,0.57,0.555,0.55,0.57,0.62,0.76,0.86,0.96,1.0,0.96,0.93,0.91,0.91,0.93,0.98,0.99,1.0,0.97,0.93,0.85,0.75",
+      "load_unit": "MW"
+    },
+    "channel_capacity": {
+      "enabled": false,
+      "value": null
+    },
+    "reservoir_params": {
+      "installed_capacity": 4200,
+      "Z_dead": 2950,
+      "Z_normal": 2990,
+      "min_discharge": 113.4,
+      "max_discharge": 6000,
+      "zv_curve_file": "data/lgZV.txt",
+      "zq_curve_file": "data/lgZQ.txt",
+      "reservoir_area": 100,
+      "efficiency": 0.85,
+      "Zstr": 2975
+    },
+    "simulation_method": "highs",
+    "dispatch_priority": [
+      "wind",
+      "solar",
+      "hydro",
+      "battery"
+    ]
+  },
+  "optimization_config": {
+    "power_sources": {
+      "hydro": {
+        "enabled": true,
+        "installed_capacity": 4200,
+        "monthly_generation": null
+      },
+      "wind": {
+            "enabled": true,
+            "installed_capacity": 300,
+            "data_file": null,
+            "coefficient_file": "输入数据/输入数据/风电小时尺度出力.xlsx",
+            "use_sample_data": false
+        },
+        "solar": {
+            "enabled": true,
+            "installed_capacity": 800,
+            "data_file": null,
+            "coefficient_file": "输入数据/输入数据/光伏小时尺度出力.xlsx",
+            "use_sample_data": false
+        },
+      "thermal": {
+        "enabled": false,
+        "installed_capacity": 396,
+        "min_output_ratio": 0.3,
+        "ramp_up_rate": 0.1,
+        "ramp_down_rate": 0.1,
+        "efficiency": 0.4,
+        "regulation_factor": 0.7,
+        "utilization_hours": 4000,
+        "min_output_factor": 0.3
+      },
+      "battery": {
+        "enabled": true,
+        "installed_capacity": 200,
+        "energy_capacity": 2000,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9,
+        "min_soc": 0.1,
+        "max_soc": 0.9,
+        "initial_soc": 0.0
+      },
+      "pumped_storage": {
+        "enabled": false,
+        "installed_capacity": 200,
+        "energy_capacity": 8000,
+        "charge_efficiency": 0.75,
+        "discharge_efficiency": 0.85,
+        "min_soc": 0.1,
+        "max_soc": 0.9,
+        "initial_soc": 0.5
+      },
+      "gas": {
+        "enabled": false,
+        "installed_capacity": 200,
+        "min_output_ratio": 0.2,
+        "ramp_up_rate": 0.2,
+        "ramp_down_rate": 0.2,
+        "efficiency": 0.5,
+        "fuel_cost": 0.5,
+        "coefficient_file": "d:/Users/ASUS/Desktop/情景1：送端友好/封装程序/data/气电-出力系数.xlsx"
+      },
+      "csp": {
+        "enabled": false,
+        "installed_capacity": 400,
+        "thermal_storage_capacity": 1600,
+        "storage_efficiency": 0.95,
+        "min_output_ratio": 0.1,
+        "data_file": null,
+        "coefficient_file": "E:/新建文件夹 (5)/情景1：送端友好/封装程序/data/光热-出力系数.xlsx",
+        "use_sample_data": true
+      }
+    },
+    "wind_solar_data": {
+      "file_path": null,
+      "use_sample_data": true
+    },
+    "typical_day_curve": {
+      "file_path": "输入数据/输入数据/四季典型日负荷曲线.xlsx",
+      "curve_type": "three_segment",
+      "season": "flood"
+    },
+    "transmission_curve": {
+      "use_load_data": false,
+      "max_load": 7600,
+      "summer_load_factors": "0.925,0.87,0.84,0.82,0.78,0.75,0.74,0.73,0.76,0.83,0.89,0.94,0.95,0.98,0.984,0.98,0.97,0.96,0.92,0.91,0.98,1.0,0.99,0.95",
+      "winter_load_factors": "0.67,0.62,0.6,0.57,0.555,0.55,0.57,0.62,0.76,0.86,0.96,1.0,0.96,0.93,0.91,0.91,0.93,0.98,0.99,1.0,0.97,0.93,0.85,0.75",
+      "load_unit": "MW"
+    },
+    "channel_capacity": {
+      "enabled": false,
+      "value": null
+    },
+    "reservoir_params": {
+      "installed_capacity": 4200,
+      "Z_dead": 2950,
+      "Z_normal": 2990,
+      "min_discharge": 113.4,
+      "max_discharge": 6000,
+      "zv_curve_file": "data/lgZV.txt",
+      "zq_curve_file": "data/lgZQ.txt",
+      "reservoir_area": 100,
+      "efficiency": 0.85,
+      "Zstr": 2975
+    },
+    "simulation_method": "highs",
+    "dispatch_priority": [
+      "solar",
+      "wind",
+      "thermal"
+    ],
+    "load_data_file": "输入数据/输入数据/四季典型日负荷曲线.xlsx",
+    "clean_energy_enhancement": {
+      "power_increase_factor": 1.15,
+      "peak_extension_hours": 2
+    },
+    "transmission_curve_generation": {
+      "thermal_utilization_rate": 0.34
+    },
+    "channel_lift": {
+      "enabled": true,
+      "curtailment_rate_threshold": 7,
+      "lift_percentage": 13,
+      "max_iterations": 10
+    },
+    "channel_output_method": {
+      "method": "existing",
+      "fixed_value": 340
+    }
+  },
+  "output_config": {
+    "output_dir": "output",
+    "save_sop_results": true,
+    "save_optimization_results": true,
+    "generate_plots": true,
+    "calculate_economic_indicators": true,
+    "plot_settings": {
+      "stacked_power_days": 30,
+      "daily_pattern_day": 100
+    },
+    "economic_config": {
+      "coal_price_recv": 0.45,
+      "initial_tariff": 0.3,
+      "irr_target": 0.065,
+      "capex": {
+        "hydro": 8000.0,
+        "wind": 3300.0,
+        "pv": 3000.0,
+        "stor": 3200.0,
+        "coal": 4000.0,
+        "gas": 2500.0,
+        "psp": 6300.0,
+        "csp": 12000.0
+      },
+      "opex": {
+        "hydro": 80.0,
+        "wind": 120.0,
+        "pv": 70.0,
+        "stor": 30.0,
+        "coal": 200.0,
+        "gas": 100.0,
+        "psp": 40.0,
+        "csp": 200.0
+      },
+      "fuel": {
+        "coal": 0.10184,
+        "gas": 0.2304
+      },
+      "vat_rate": 0.13,
+      "vat_surcharge": 0.1,
+      "income_tax_rate": 0.25,
+      "equity_ratio": 0.35,
+      "loan_years": 15,
+      "loan_rate": 0.036,
+      "n_years": 22,
+      "residual_rate": 0.05
+    }
+  },
+  "batch_config": {
+    "excel_file": "",
+    "output_file": "",
+    "max_plot_schemes": 5,
+    "max_workers": 2,
+    "batch_size": 30,
+    "rest_time": 5,
+    "max_retries": 3,
+    "retry_delay": 10,
+    "parallel_retry_times": 2,
+    "sequential_retry_times": 2
+  }
+}
